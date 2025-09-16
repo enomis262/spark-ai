@@ -3,6 +3,11 @@ from bs4 import BeautifulSoup
 from pyspark.sql import SparkSession
 from pyspark.sql.types import StringType, BinaryType
 
+from .free_music_portal import (
+    get_free_music_portal_html,
+    write_free_music_portal_html,
+)
+
 
 class WebUtils:
 
@@ -23,3 +28,10 @@ class WebUtils:
         text = soup.get_text(' ')
 
         return text
+
+
+__all__ = [
+    'WebUtils',
+    'get_free_music_portal_html',
+    'write_free_music_portal_html',
+]
